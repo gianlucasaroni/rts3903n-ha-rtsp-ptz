@@ -285,7 +285,7 @@ int main(int argc, char **argv) {
         }
 
         time_t now = time(NULL);
-        if (now - last_log >= 2) {
+        if (now - last_log >= 60) {
             int unread = 0;
             ioctl(dummy_rd_fd, FIONREAD, &unread);
             fprintf(stderr, "LIVE: seq=%u cursor=%u frames=%u bytes=%lluKB pipe_unread=%dB\n",
