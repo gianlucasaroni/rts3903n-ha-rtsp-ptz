@@ -46,8 +46,13 @@ static void ring_copy(uint32_t off, void *dst, size_t n) {
         memcpy((uint8_t *)dst + first, (const void *)(buf + DATA_OFF), n - first);
 }
 
+/* Validate the record's Unix epoch timestamp field (written in seconds by rmm).
+ * Accepts timestamps from 2012 (0x50000000, covering the 2015 default boot clock)
+ * through 2072 (0xbfffffff), while still rejecting zeroed or corrupt SHM headers.
+ */
 static inline int magic_ok(uint32_t m) {
-    return (m >> 16) >= 0x6a00 && (m >> 16) <= 0x6aff;
+    uint32_t hi = m >> 16;
+    return hi >= 0x5000 && hi <= 0xbfff;
 }
 
 static inline uint32_t hdr_u32(unsigned off) {

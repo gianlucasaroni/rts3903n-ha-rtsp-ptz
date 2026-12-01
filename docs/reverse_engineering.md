@@ -42,7 +42,7 @@ Previous attempts to run standalone grabbers (such as `stream` from yi-hack) fai
 typedef struct __attribute__((packed)) {
     uint32_t len;    /* Payload length in bytes */
     uint32_t seq;    /* Frame sequence number */
-    uint32_t magic;  /* Magic signature (0x6A00xxxx) */
+    uint32_t magic;  /* Unix epoch timestamp in seconds (e.g. 0x6B05xxxx) */
     uint32_t ts;     /* Hardware timestamp */
     uint16_t type;   /* 0x0400 = 1080p H.264 NAL stream */
     uint16_t chain;  /* Multi-packet chunk chain */
